@@ -1,6 +1,6 @@
 # Villarrica: documento de diseño
 
-*Proyecto de Leandro. Versión 1.64, 15/11/2026. Documento vivo: se actualiza al terminar cada etapa.*
+*Proyecto de Leandro. Versión 2.14; documentación puesta al día el 08/12/2026. Documento vivo: se actualiza al terminar cada etapa.*
 
 ## 1. Visión
 
@@ -103,13 +103,13 @@ La sensación que buscamos: abrir el juego y pensar "esto es Villarrica, pero co
 - **Estacionamiento a los dos lados:** ¿a todas las calles de mano única del centro?
 - **GPS:** ¿buscador de lugares por nombre?
 - **Más vehículos:** bicis, carritos de mano, más camiones (cisterna, jaula, grúa, camión de basura).
-- **Camiones:** ¿los dibujos y los colores están bien? ¿Qué es el "camión de rumba" (se tomó como volcador; Leandro confirmó el nombre pero falta una foto o descripción)? ¿Semirremolque articulado de verdad? ¿Playas de camiones estacionados (empresas, el puerto, la ruta)?
+- **Camiones:** ¿los dibujos y los colores están bien? («Camión de la rumba» aclarado por Leandro: era «de tumba», el volcador.) ¿Semirremolque articulado de verdad? ¿Playas de camiones estacionados (empresas, el puerto, la ruta)?
 - **Colectivos (ya hay dos):** ¿los dibujos, el tamaño y la pintura están bien? ¿Paradas, subir de pasajero y cobrar pasaje, una changa de chofer? ¿Más líneas y colores de otras empresas de la zona (con fotos)? ¿Paradas y que salgan de la terminal?
 - **Celular y plata:** ¿precios de arreglo y celular nuevo, tasas y topes de préstamos? ¿"Mbohasa" (guaraní, "pasar, cruzar") suena bien o lo revisa alguien que sepa? ¿Minimapa con límites de barrio? ¿Más juegos para el celular (tateti, memoria)? ¿Sonido de obturador y selfie en la cámara?
 - **Pieza y hospital:** ¿precios de los muebles? ¿Ña Ramona en la puerta, gato en la cama, música en la pieza? ¿Pórtico del hospital (de la foto) y cobro público o privado?
 - **Armas:** ¿quedan solo para desarrollo o pasan al juego (tienda, municiones, precios)? ¿disparar desde la moto?
 - **Emergencias:** ¿más frases de alerta en jopara? ¿barreras policiales en el nivel 5? ¿armas, multas o plata cuando te agarran? ¿Los bomberos tienen que salir siempre del cuartel aunque el fuego sea lejos (tardarían más)?
-- **Historia:** diálogos en jopara de M1 (¿suenan naturales? ¿quién del equipo los revisa?); el cuartel de bomberos cae en Lomas Valentinas (cap. 4) y el parque en Yvaroty (cap. 2): ¿M3 abre Lomas Valentinas o se mueve el orden? **Tono** y **nombre** del juego.
+- **Historia:** diálogos en jopara de M1 (¿suenan naturales? ¿quién del equipo los revisa?); (resuelto en v2.09: M3 abre también Lomas Valentinas) **Tono** y **nombre** del juego.
 
 ## 4. Dirección de arte
 
@@ -400,6 +400,37 @@ Lugares a mano: `meta.special` + decorados; se dibujan en el paso 7 del bloque (
 
 ## 9. Estado actual
 
+**Última versión: v2.14 (19/11/2026).** Lo del 19/11 se probó en PC; sin probar en el teléfono. El detalle por versión está al final de `DISENO.md` en el repo.
+
+### Pendientes (revisados el 08/12/2026)
+- **Nube con Google:** Leandro ve que ya se puede iniciar sesión (08/12). Falta confirmar subir y traer una partida entre PC y teléfono.
+- **Probar en el teléfono** lo acumulado.
+- **Chapería:** hacer un choque real a mano y ajustar umbrales.
+- **Don Bosco:** interior de la iglesia.
+- **Accidente de Lomas Valentinas:** confirmar la esquina (Prof. Juan Boggino y Gral. Duarte).
+- **Súper:** reubicar los que no coinciden con la realidad.
+- **Parque:** fotos de la piscina grande del norte.
+- **Jopara:** revisión de los diálogos con el equipo.
+- **Celular:** carpetas en el inicio (hoy solo la de Juegos).
+- **Después:** J6 (economía larga, licencia, herramientas, Don Cirilo), J7 (balance), objetos de defensa en Historia, red vial del INE.
+- **Armas en Historia:** por ahora no, hasta definir la línea de misiones «malas».
+
+### Resumen v1.84–v2.14 (18–19/11/2026)
+- [x] **v1.84** iglesias y colegios con nombres reales y gente que entra y sale.
+- [x] **v1.85–v1.89** Catedral con diseño propio e interior (entrada oeste) y Colegio Don Bosco.
+- [x] **v1.90** chapería de vehículos.
+- [x] **v1.91–v1.93** M1 más ágil: bici de Ña Ramona, 8 chipas, Kike te lleva.
+- [x] **v1.94–v1.95** Contactos y Mensajes; 3 partidas guardadas (la nube guarda las tres).
+- [x] **v1.96–v1.98** marcas del mapa a elección, GPS con mejor guía, dock bajo el minimapa.
+- [x] **v1.99–v2.06** apps nuevas del celular, llamadas, Tereré, Dina Run.
+- [x] **v2.07–v2.08** protagonista chico o chica; miniatura al instante.
+- [x] **v2.09–v2.12** arreglos de sonido, tablero y guardia; mapa; sin barras; carteles atravesables.
+- [x] **v2.13–v2.14** chapería de motos y grietas fijas al vidrio.
+
+- [x] **v1.80–v1.83** (17/11/2026) carteles de calle en las esquinas del Centro, faros más potentes y personas con más detalle y vida (peinados, cuerpos, modos de caminar, respiración, saludar y mirar el celular). Ver `TECNICO.md`.
+
+### Historial hasta v1.79
+
 - [x] **J5 · M3 «Tata!» + guardia de bomberos** (15/11/2026, v1.75–v1.76, ver `claude/j5-estado.md`): rifas de Benítez (venta a peatones), incendio de pastizal en el parque (`pastizal.js`, se apaga con el cañón del camión bomba prestado), premio según daño y barrio Yvaroty; changa diaria «guardia en el cuartel» con avisos 10-70 (pastizal), 10-50/10-52 (herido con ambulancia y camilla al hospital) y gato en el árbol (`guardia.js`).
 - [x] **Personaje, inventario y buzón** (15/11/2026, v1.63–v1.74): avatar al estilo GTA con barras de vida y hambre, pantalla del personaje (casco de moto visible, mochila permanente), inventario propio con botón de mochila (tecla I), estadísticas, buzón de mensajes de NPC con recordatorio de deudas, cobro diario extra de la moto de Kike, taxis al hospital, hospital gratis las 2 primeras visitas y luego costo aleatorio, Configuración con pestañas de tamaño fijo y menú principal renovado.
 - [x] **J4 · M2 «Helado de urgencia»** (15/11/2026, ver `claude/j4-estado.md`): Lucas (Marimer) ofrece la misión al terminar M1; Kike presta su moto (aparece al lado suyo, 20.000 Gs. por el día, se cobran al final); en Ao Porã, Mirta vende el **casco** (180.000 Gs., o Kike lo adelanta y queda como deuda); retirás la caja en la Marimer y la llevás al Teatro con una **barra de «derretido»** que sube con el tiempo y con los choques (entrega perfecta 120.000, medio derretida 60.000); premio: capítulo 2, changa de delivery y alquiler de la moto de Kike. El casco se ve puesto en el conductor. **Controles de tránsito** (conos y camioneta con luces en el Centro): en moto sin casco, la multa es de 1.287.847 Gs. (se paga con lo que tengas y el resto queda como deuda). Probado en PC de punta a punta; **sin probar en el teléfono**. Pendiente: licencia y contramano (J6) y que el equipo revise el jopara.
@@ -483,7 +514,7 @@ Lugares a mano: `meta.special` + decorados; se dibujan en el paso 7 del bloque (
 - [x] **Postes y cables** (11/11/2026): se probaron y se sacaron (poco realistas, Leandro); el código quedó en el commit `d00abd0`.
 - [x] **Pieza en alta y ventana con calle** (`8bfe2fa`, `0c168b0`, 11/11/2026): la pieza se dibuja vectorial a la resolución de la pantalla (pared descascarada, cerámica con brillo, muebles con sombra y textura, ventana, foco, de noche oscura con luna), con el personaje en alta, el gato Mbarakaja y la cucaracha animados; **por la ventana pasa gente, motos y autos**. Próximo: tienda Ao Porã, despensa y Teatro por dentro con el mismo nivel.
 - [x] **Interiores en alta: tienda Ao Porã, despensa y Teatro** (`578c500`, `4645b2c`, y el commit del teatro, 11/11/2026): motor `VR.Salon` (`src/game/salon.js`) para interiores caminables con el juego en pausa y escena vectorial a la resolución de la pantalla. **Ao Porã** por dentro (percheros, mesa de remeras, estantes, mostrador con dependienta, maniquíes, probador y silla de peluquería que abren el probador de siempre, dos clientes que caminan). **Despensa Ñande Róga** por dentro (estantes, heladera de gaseosas, verdura, góndolas, mostrador con la dueña; se entra desde el menú del puesto y se compra en el mostrador). **Teatro Municipal** redibujado en alta (alfombra, telón de terciopelo, luces, butacas, palco). Probado en PC; **sin probar en el teléfono**.
-- [ ] **Siguiente:** **probar en el teléfono el sol y las sombras, el clima (real y fijo), el arma, el volumen y el audio al minimizar**, y **la vista oblicua de los vehículos** (que no haya tirones cuando aparece tránsito nuevo y que la altura guste) y lo del 11–13/11 (cámara, Culebra, mapa en el celular, retratos, pieza con el dedo, animales); **J5** (M3 «Tata!»: rifa, fuego de pastizal, camión bomba prestado); que Leandro y el equipo revisen el jopara de M1; redibujar la Municipalidad y el Teatro con la resolución ×2 según Street View; que Leandro recorra el Centro y diga qué falta; frente sur y las otras esquinas de la plaza; que Leandro pruebe la tienda y el Editor de personas (y pase los ajustes); que Leandro pruebe el taller; taller y garaje dentro del juego; **que Leandro mire los colectivos y los camiones (dibujo, tamaño, pintura) y diga qué ajustar; paradas y pasajeros en los colectivos; qué es el "camión de la rumba"; más camiones (cisterna, jaula, grúa, basura) y semirremolque articulado**; después, más detalle en edificios y piso. **Del parque:** piscina grande al norte (faltan fotos), ajustar el Panambi Vera contra las fotos de cerca, revisar los mástiles de la glorieta; más adelante, changa "Paseo romántico" y carrera de cisnes online.
+- [ ] **Siguiente:** **probar en el teléfono el sol y las sombras, el clima (real y fijo), el arma, el volumen y el audio al minimizar**, y **la vista oblicua de los vehículos** (que no haya tirones cuando aparece tránsito nuevo y que la altura guste) y lo del 11–13/11 (cámara, Culebra, mapa en el celular, retratos, pieza con el dedo, animales); **J5** (M3 «Tata!»: rifa, fuego de pastizal, camión bomba prestado); que Leandro y el equipo revisen el jopara de M1; redibujar la Municipalidad y el Teatro con la resolución ×2 según Street View; que Leandro recorra el Centro y diga qué falta; frente sur y las otras esquinas de la plaza; que Leandro pruebe la tienda y el Editor de personas (y pase los ajustes); que Leandro pruebe el taller; taller y garaje dentro del juego; **que Leandro mire los colectivos y los camiones (dibujo, tamaño, pintura) y diga qué ajustar; paradas y pasajeros en los colectivos; más camiones (cisterna, jaula, grúa, basura) y semirremolque articulado**; después, más detalle en edificios y piso. **Del parque:** piscina grande al norte (faltan fotos), ajustar el Panambi Vera contra las fotos de cerca, revisar los mástiles de la glorieta; más adelante, changa "Paseo romántico" y carrera de cisnes online.
 
 Conocido: en las diagonales, los edificios y árboles siguen en la grilla (el borde de la manzana queda escalonado detrás de la vereda lisa) y los autos estacionados no van en las diagonales; los vehículos del tránsito se frenan antes de tocarse pero no rebotan entre ellos (solo cuando los chocás vos); los peatones no cruzan la calle ni se sientan en las gradas; en la esquina noroeste, el café y el banco son parte de edificios grandes de OSM, así que ocupan más que en la realidad; los lugares hechos a mano antes de la resolución ×2 (Municipalidad, frente oeste, anfiteatro, fuentes, monumento) todavía se ven con el detalle de antes; las fachadas que miran al norte no se ven (solo pretil, toldos y marquesinas); algunos bancos quedan medio tapados por la copa del árbol de al lado; la Policía tarda en llegar si aparece del otro lado de una mano única; las armas no afectan a los policías ni bomberos a pie y no se pueden usar desde un vehículo; la tienda de ropa no tiene interior (se compra desde la puerta) y adentro se maneja con el dedo o el mouse (con el control de consola solo se entra; para salir, Esc); la tienda ocupa un edificio grande de OSM, así que puede ser más grande que el local real. **Calles:** las líneas y cebras no se gastan. **Pieza:** las fotos de la cámara se guardan solo en el teléfono (hasta 14). **Hospital:** sin cobro ni interior. **Historia:** los personajes están parados (todavía no se sientan ni caminan); la despensa es un puesto inventado (no un negocio real). **Colectivos:** los del tránsito giran en las esquinas "en el lugar" como el resto (con el largo que tienen, barren media calle y pueden rozar el cordón o un vehículo estacionado); no hay paradas (la terminal ya existe, pero solo con colectivos estacionados), así que no frenan para nadie. **Camiones:** el tractor y el volcador son un cuerpo rígido (sin remolque articulado): en las esquinas barren media calle y pueden rozar el cordón o un vehículo estacionado. **Vista oblicua:** el costado de las ventanillas de los autos comunes es finito (~2 px); el caballo del karumbe de costado es simple; espejos, alerón alto y rueda de auxilio no tienen altura propia; la tarjeta y el taller siguen con el dibujo de costado en alta de siempre.
 

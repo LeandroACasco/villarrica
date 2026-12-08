@@ -14,8 +14,8 @@ python3 -m http.server -d docs 8000
 ```
 
 - `src/engine/` loop a 60 fps, pantalla con escalado entero, entrada (teclado, táctil, control), dibujo en píxeles
-- `src/world/` tiles generados por código, mundo por bloques, barrio de prueba
-- `src/game/` jugador
+- `src/world/` tiles generados por código, mundo por bloques, lugares dibujados a mano
+- `src/game/` personas, vehículos, tránsito, misiones, celular y demás sistemas del juego
 - `src/main.js` arranque, cámara, menú
 - `tools/osm_to_map.py` arma `docs/map.bin` con toda la ciudad: endereza el damero (gira la ciudad ~2° y lleva cada calle casi recta a una fila o columna), calles de asfalto, empedrado y tierra, edificios, plazas, parques, agua y barrios
 
@@ -28,4 +28,4 @@ python3 -m http.server -d docs 8000
 
 Cómo está armado el juego y recetas para agregar cosas (vehículos, ropa, lugares, armas): [TECNICO.md](TECNICO.md).
 
-Visión, alcance, decisiones y estado actual por versión (hoy v1.76: modo Historia con misiones M1–M3, guardia de bomberos, inventario y buzón de mensajes): [DISENO.md](DISENO.md). Fichas de vehículos y armas: [VEHICULOS.md](VEHICULOS.md), [ARSENAL.md](ARSENAL.md).
+Visión, alcance, decisiones y estado actual por versión (hoy v2.14: modo Historia con misiones M1–M3, celular con apps, 3 partidas guardadas y chapería de vehículos): [DISENO.md](DISENO.md). Fichas de vehículos y armas: [VEHICULOS.md](VEHICULOS.md), [ARSENAL.md](ARSENAL.md).
