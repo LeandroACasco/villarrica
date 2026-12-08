@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ropero de Villarrica</title>
+<meta name="claude:search" content="Ropero de prueba de un juego: elegís un personaje del equipo y le cambiás la ropa, el pelo, los colores, la pose y la expresión, y lo ves de cuerpo entero en alta y en su retrato de diálogo. Parece el probador de un juego de vestir.">
+<style>
+/* VOICE: probador de juego, alegre y cálido. IDEA: el ropero de la pieza, con percha y espejo. PICTURE: la persona de cuerpo entero sobre un piso de madera. COLOUR: tierra colorada, crema, verde lapacho de acento. TYPE: Baloo 2 + Nunito. LAYOUT: espejo grande a la izquierda, perchas (controles) a la derecha; en teléfono, espejo arriba. */
+:root{color-scheme:light dark;--bg:light-dark(#f4ece0,#1b1512);--panel:light-dark(#fffaf2,#2a211c);--ink:light-dark(#2b1d16,#f3e7d8);--mute:light-dark(#7a6252,#b9a593);--acc:light-dark(#b5462a,#e7774f);--wood:light-dark(#c9a27a,#5a3f2c);--line:light-dark(#e3d4c0,#3d3029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1{font:800 clamp(26px,4vw,40px)/1.05 'Baloo 2',Nunito,sans-serif;margin:0}
+button,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap">
+</head><body>
+<style>
+.top{padding:18px max(4vw,14px) 6px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between}.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px max(4vw,14px) 10px}
+.chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:6px 8px;cursor:pointer;min-width:76px}
+.chip canvas{width:58px;height:58px;border-radius:50%}.chip b{font-size:13px}.chip.on{border-color:var(--acc)}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:0 max(4vw,14px) 30px;max-width:1240px}
+.espejo{background:linear-gradient(var(--panel),var(--panel)) padding-box;border:2px solid var(--line);border-radius:18px;position:relative;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:center}
+.espejo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:repeating-linear-gradient(90deg,var(--wood) 0 46px,color-mix(in srgb,var(--wood) 85%,#000) 46px 48px);opacity:.55}
+#cuerpo{position:relative;z-index:1;height:min(78vh,640px);width:auto;max-width:100%}
+#retrato{position:absolute;z-index:2;top:12px;left:12px;width:clamp(86px,22%,140px);border-radius:14px;border:3px solid #ffd84a;box-shadow:0 3px 10px #0004}
+.calle{position:absolute;z-index:2;right:12px;top:12px;margin:0;background:#6b6f78;border-radius:12px;padding:6px 6px 2px;text-align:center;border:3px solid #ffd84a}.calle canvas{width:96px;height:128px;image-rendering:pixelated;display:block}.calle figcaption{font-size:12px;color:#fff;font-weight:700}
+.perchas{display:flex;flex-direction:column;gap:12px}
+.grp{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.grp h2{font:700 15px/1.2 'Baloo 2',Nunito,sans-serif;margin:0 0 8px;color:var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:2px solid var(--line);background:transparent;border-radius:10px;padding:8px 11px;min-height:40px;cursor:pointer}.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fila{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}.fila label{font-size:14px;color:var(--mute)}
+select{width:100%;min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 8px;font-size:16px}
+.sw{display:flex;flex-wrap:wrap;gap:5px;grid-column:2}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.sw button.on{outline:3px solid var(--acc);outline-offset:1px}
+.nota{font-size:13px;color:var(--mute);margin:6px 0 0}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.espejo{min-height:420px}#cuerpo{height:min(62vh,520px)}}
+</style>
+<header class="top"><div><h1>Ropero de Villarrica</h1><p>Estilo nuevo en alta: probá la ropa, el pelo, la pose y la cara del equipo de Kiut Studio.</p></div><p>Vista previa: todavía no está en el juego.</p></header>
+<nav class="chips" id="chips" aria-label="Personajes"></nav>
+<main class="main">
+<section class="espejo" aria-label="Espejo"><canvas id="cuerpo" width="300" height="680"></canvas><canvas id="retrato" width="256" height="256"></canvas><figure class="calle"><canvas id="calle" width="96" height="128"></canvas><figcaption>En la calle</figcaption></figure></section>
+<section class="perchas">
+<div class="grp"><h2>Vista y pose</h2><div class="seg" id="vista"></div><div class="seg" id="pose" style="margin-top:6px"></div><div class="seg" id="cara" style="margin-top:6px"></div></div>
+<div class="grp"><h2>Ropa</h2><div id="ropa"></div></div>
+<div class="grp"><h2>Pelo</h2><div id="pelo"></div><p class="nota">Algunos peinados en alta se dibujan como el más parecido (corto, atado o largo).</p></div>
+</section>
+</main>
+<script>/*@@CODIGO@@*/</script>
+<script>
+{
+const C=VR.AV2_CAT, T=VR.AV2_TEAM, KEYS=['generica','generico','leandro','sofia','deisy','cinthia','nora'];
+let quien='sofia', L={}, vista='down', pose='relajada', cara='neutral';
+const $=(id)=>document.getElementById(id);
+const cargar=(k)=>{quien=k;L=Object.assign({},VR.AV2_DEFAULT,JSON.parse(JSON.stringify(T[k][1])));delete L.topHD;armar();pintar();};
+function chips(){ $('chips').innerHTML='<button class="chip'+(quien==='azar'?' on':'')+'" id="azar"><span style="font-size:34px;line-height:58px" aria-hidden="true">🎲</span><b>Al azar</b></button>'+KEYS.map(k=>'<button class="chip'+(k===quien?' on':'')+'" data-k="'+k+'"><canvas width="128" height="128"></canvas><b></b></button>').join('');
+  $('chips').querySelectorAll('.chip[data-k]').forEach(b=>{const k=b.dataset.k;b.querySelector('b').textContent=T[k][0];try{b.querySelector('canvas').getContext('2d').drawImage(VR.retrato(Object.assign({},VR.AV2_DEFAULT,T[k][1]),'chip-'+k,'feliz',false,'#9ad0ff'),0,0,128,128);}catch(e){} b.onclick=()=>{cargar(k);chips();};}); $('azar').onclick=()=>{quien='azar';L=Object.assign({},VR.AV2_DEFAULT,VR.av2Random());armar();pintar();chips();}; }
+function seg(id,ops,get,set){ $(id).innerHTML=ops.map(([v,t])=>'<button data-v="'+v+'" class="'+(get()===v?'on':'')+'">'+t+'</button>').join(''); $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);seg(id,ops,get,set);pintar();}); }
+function fila(cont,lab,key,cat,pal,pkey){ const d=document.createElement('div');d.className='fila';const id='s-'+key;
+  d.innerHTML='<label for="'+id+'"></label><select id="'+id+'"></select>'+(pal?'<div class="sw"></div>':'');d.querySelector('label').textContent=lab;
+  const s=d.querySelector('select');Object.entries(cat).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v[0];s.append(o);});s.value=(L[key] in cat)?L[key]:Object.keys(cat)[0];s.onchange=()=>{L[key]=s.value;pintar();};
+  if(pal){const sw=d.querySelector('.sw');const p=()=>typeof pal==='function'?pal():pal;const draw=()=>{sw.innerHTML='';p().forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','Color '+(i+1));if(((L[pkey]|0)%p().length)===i)b.className='on';b.onclick=()=>{L[pkey]=i;if(key==='hair')delete L.peloHD;if(key==='top')delete L.topHD;draw();pintar();};sw.append(b);});};draw();s.addEventListener('change',draw);}
+  cont.append(d); }
+function armar(){ const r=$('ropa');r.innerHTML='';const g={...C.gender};
+  fila(r,'Arriba','top',C.top,C.cloth,'topColor');fila(r,'Adentro','top2x',{_:['Color de adentro o de la estampa',0]},C.cloth,'topColor2');r.lastChild.querySelector('select').disabled=true;
+  fila(r,'Abajo','bottom',C.bottom,()=>L.bottom==='jean'?C.denim:C.cloth,'bottomColor');fila(r,'Calzado','shoes',C.shoes,C.cloth,'shoesColor');
+  const p=$('pelo');p.innerHTML='';fila(p,'Peinado','hair',C.hair,C.hairColor,'hairColor');
+  seg('vista',[['down','De frente'],['up','De espaldas']],()=>vista,v=>vista=v);
+  seg('pose',[['relajada','Relajada'],['manos','Manos juntas'],['cadera','Mano en la cintura'],['saludo','Saludando']],()=>pose,v=>pose=v);
+  seg('cara',[['neutral','Tranquila'],['feliz','Contenta'],['sorpresa','Sorprendida'],['triste','Triste'],['enojado','Enojada']],()=>cara,v=>cara=v); }
+function pintar(){ const c=$('cuerpo').getContext('2d');c.clearRect(0,0,300,680);try{const b=VR.cuerpoHD(L,cara,vista==='down'?pose:'relajada',vista);if(b)c.drawImage(b,0,0);}catch(e){c.fillStyle='#b5462a';c.font='16px sans-serif';c.fillText('No se pudo dibujar',60,300);}
+  const r=$('retrato').getContext('2d');r.clearRect(0,0,256,256);try{r.drawImage(VR.retrato(L,null,cara,false,'#9ad0ff'),0,0,256,256);}catch(e){} }
+let t0=performance.now();(function anda(t){const c=$('calle').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,96,128);const d=['down','right','up','left'][Math.floor((t-t0)/2400)%4],ph=((t-t0)/900)%1;try{const im=VR.av2Render(L,d,'walk',ph,2);c.drawImage(im,(96-im.width*1.4)/2,(128-im.height*1.4)/2,im.width*1.4,im.height*1.4);}catch(e){} requestAnimationFrame(anda);})(t0); // la persona como se ve en la calle, caminando y girando
+cargar('sofia');chips();
+}
+</script>
+</body></html>

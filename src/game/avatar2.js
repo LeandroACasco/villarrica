@@ -17,7 +17,7 @@
     cloth: ['#c8322a', '#f2efe6', '#2e6fc8', '#2c2c34', '#3b9a5a', '#e8b830', '#7a4ab0', '#e86aa0', '#e87a2a', '#4aa8b8', '#8a6a48', '#6a7a3a', '#a8d0ec', '#1e3a6a', '#9a9aa2', '#5a2a2a'],
     denim: ['#2c4a7b', '#4a6a9a', '#2a2a32', '#6a6258', '#c8c0ae'],
     hair: { corto: ['Corto', 15000], degrade: ['Degradé', 25000], rapado: ['Rapado', 10000], peinadoAtras: ['Para atrás', 20000], flequillo: ['Flequillo', 20000],
-      medio: ['Hasta los hombros', 25000], largo: ['Largo lacio', 25000], onduladoFlequillo: ['Ondulado con flequillo', 35000], ondulado: ['Largo ondulado', 30000], rulos: ['Rulos', 30000], colita: ['Colita', 20000], colitaLado: ['Colita al costado', 20000], rodete: ['Rodete', 20000], trenza: ['Trenza', 30000], bob: ['Bob', 30000], ladoLargo: ['Largo con flequillo de lado', 35000], mediaCola: ['Media cola con rodete', 30000], colitaAlta: ['Colita alta', 25000], pelado: ['Pelado', 0] },
+      medio: ['Hasta los hombros', 25000], largo: ['Largo lacio', 25000], onduladoFlequillo: ['Ondulado con flequillo', 35000], ondulado: ['Largo ondulado', 30000], rulos: ['Rulos', 30000], colita: ['Colita', 20000], colitaLado: ['Colita al costado', 20000], rodete: ['Rodete', 20000], trenza: ['Trenza', 30000], bob: ['Bob', 30000], ladoLargo: ['Largo con flequillo de lado', 35000], raya: ['Largo con raya al medio', 30000], cortina: ['Largo con flequillo cortina', 35000], ondCortina: ['Ondulado con flequillo cortina', 40000], mediaCola: ['Media cola con rodete', 30000], colitaAlta: ['Colita alta', 25000], pelado: ['Pelado', 0] },
     top: { remera: ['Remera', 35000], musculosa: ['Musculosa', 25000], polo: ['Chomba', 60000], camiseta: ['Camiseta a rayas', 95000], camisa: ['Camisa manga larga', 85000],
       camisaCorta: ['Camisa manga corta', 75000], buzo: ['Buzo con capucha', 120000], campera: ['Campera abierta', 160000], puffer: ['Campera inflable', 220000], hoodieAbierto: ['Campera con capucha', 150000], sueter: ['Buzo liso', 90000], top: ['Top', 30000] },
     bottom: { jean: ['Jean', 110000], cargo: ['Pantalón cargo', 120000], jogging: ['Jogging', 70000], vestir: ['Pantalón de vestir', 130000], bermuda: ['Bermuda', 55000], cargoShort: ['Short cargo', 60000],
@@ -47,7 +47,7 @@
     const top = L.top === 'top' ? CAT.skin[L.skin] : CAT.cloth[L.topColor], hair = CAT.hairColor[L.hairColor];
     const cap = L.hat !== 'ninguno' && L.hat !== 'casco', head = L.hat === 'piri' ? '#d8b870' : cap ? CAT.cloth[L.hatColor] : L.hair === 'pelado' ? CAT.skin[L.skin] : hair;
     const pants = (L.bottom === 'jean' ? CAT.denim : CAT.cloth)[L.bottomColor % (L.bottom === 'jean' ? CAT.denim.length : CAT.cloth.length)];
-    const long = ['largo', 'ondulado', 'onduladoFlequillo', 'trenza', 'medio'].includes(L.hair) && !cap;
+    const long = ['largo', 'raya', 'cortina', 'ondulado', 'onduladoFlequillo', 'trenza', 'medio'].includes(L.hair) && !cap;
     return { shirt: [top, SH(top, 0.72)], head, o: { helmet: false, skin: CAT.skin[L.skin], pants: L.bottom === 'pollera' || L.bottom.includes('hort') ? CAT.skin[L.skin] : pants, cap, long, sleeves: !(L.top === 'musculosa' || L.top === 'top') } };
   };
   VR.av2Price = (L) => {
@@ -291,8 +291,8 @@
     const longSleeve = L.top === 'camisa' || L.top === 'buzo' || L.top === 'sueter' || OPEN;
     const sleeveLen = L.top === 'musculosa' || L.top === 'top' ? 0 : longSleeve ? 1 : 0.45;
     const legLen = { short: 0.26, cargoShort: 0.28, bermuda: 0.58, pollera: 0, calza: 0.92 }[L.bottom] ?? 1;
-    const wavy = L.hair === 'ondulado' || L.hair === 'onduladoFlequillo';
-    const longHair = L.hair === 'largo' || L.hair === 'trenza' || L.hair === 'ladoLargo' || L.hair === 'mediaCola' || wavy;
+    const wavy = L.hair === 'ondulado' || L.hair === 'onduladoFlequillo' || L.hair === 'ondCortina';
+    const longHair = L.hair === 'largo' || L.hair === 'raya' || L.hair === 'cortina' || L.hair === 'trenza' || L.hair === 'ladoLargo' || L.hair === 'mediaCola' || wavy;
     const midHair = L.hair === 'medio' || L.hair === 'bob', ML = L.hair === 'bob' ? 2.5 : 3.4;   // largo del pelo hasta los hombros (el bob es más corto)
 
     if (!side) {
@@ -449,7 +449,8 @@
       // cuello y cabeza
       paint((g) => g.fillRect(S.head[0] - 0.7, S.head[1] + 1.9, 1.4, Math.max(0.6, 7.6 + S.bob - S.head[1] - 1.9)), skinD, { light: false });
       const [hx, hy] = S.head;
-      paint((g) => { ell(g, hx, hy, T.cabezaAncho, T.cabezaAlto); ell(g, hx, hy + 1.25, T.mandibula * (S.fem ? 1.45 / 1.6 : 1), 1.5 * T.cabezaAlto / 2.4); }, skin, { shade: skinD });
+      const ca = L.caraAncho || 1; // 08/12/2026: cara más ancha o más angosta por persona (presets con cara real)
+      paint((g) => { ell(g, hx, hy, T.cabezaAncho * ca, T.cabezaAlto); ell(g, hx, hy + 1.25, T.mandibula * (S.fem ? 1.45 / 1.6 : 1) * ca, 1.5 * T.cabezaAlto / 2.4); }, skin, { shade: skinD });
       paint((g) => { ell(g, hx - T.cabezaAncho, hy + 0.2, 0.42, 0.65); ell(g, hx + T.cabezaAncho, hy + 0.2, 0.42, 0.65); }, skinD, { light: false, sep: false });
       if (front) {
         // cara
@@ -567,12 +568,19 @@
         else if (st === 'degrade') { paint((g) => { g.beginPath(); g.ellipse(hx, hy - 0.8, 2.0, 1.7, 0, Math.PI, Math.PI * 2); g.fill(); }, H2, { shade: HD }); paint((g) => { g.fillRect(hx - 2.1, hy - 0.9, 0.5, 1.2); g.fillRect(hx + 1.6, hy - 0.9, 0.5, 1.2); }, SH(hair, 0.75), { light: false, sep: false }); }
         else if (st === 'rulos') paint((g) => { for (let a = Math.PI * 0.95; a <= Math.PI * 2.05; a += 0.35) ell(g, hx + Math.cos(a) * 1.9, hy - 0.4 + Math.sin(a) * 1.9, 0.9, 0.9); ell(g, hx, hy - 1.2, 1.9, 1.2); ell(g, hx - 2.1, hy + 0.5, 0.6, 0.9); ell(g, hx + 2.1, hy + 0.5, 0.6, 0.9); }, H2, { shade: HD });
         else {
-          paint((g) => { cap0(g, 0.05); if (st === 'flequillo') poly(g, [[hx - 2.0, hy - 0.8], [hx + 1.6, hy - 0.9], [hx + 0.6, hy - 0.05], [hx - 1.9, hy - 0.2]]);
+          paint((g) => { if (st === 'raya') { // 08/12/2026: raya al medio, sin flequillo: la frente queda a la vista y el pelo cae a los costados
+              g.beginPath(); g.ellipse(hx, hy - 0.6, 2.2, 1.95, 0, Math.PI * 1.08, Math.PI * 1.92); g.fill();
+              for (const d of [-1, 1]) poly(g, [[hx + d * 0.05, hy - 2.5], [hx + d * 1.6, hy - 2.1], [hx + d * 2.35, hy - 0.9], [hx + d * 2.5, hy + 0.9], [hx + d * 1.75, hy + 0.6], [hx + d * 1.55, hy - 0.6], [hx + d * 1.0, hy - 1.45], [hx + d * 0.35, hy - 1.9]]); } else cap0(g, 0.05); if (st === 'flequillo') poly(g, [[hx - 2.0, hy - 0.8], [hx + 1.6, hy - 0.9], [hx + 0.6, hy - 0.05], [hx - 1.9, hy - 0.2]]);
             if (st === 'corto' || st === 'peinadoAtras' || st === 'colita' || (st === 'rodete' || st === 'mediaCola') || st === 'colitaLado') { g.fillRect(hx - 2.15, hy - 0.6, 0.55, 1.0); g.fillRect(hx + 1.6, hy - 0.6, 0.55, 1.0); }
             if (st === 'onduladoFlequillo') poly(g, [[hx - 2.0, hy - 0.9], [hx + 2.0, hy - 0.9], [hx + 1.9, hy - 0.25], [hx + 0.6, hy - 0.45], [hx - 0.4, hy - 0.2], [hx - 1.9, hy - 0.35]]);
             if (st === 'ladoLargo') poly(g, [[hx - 2.1, hy - 1.0], [hx + 2.0, hy - 1.0], [hx + 1.9, hy - 0.4], [hx + 0.5, hy - 0.1], [hx - 0.5, hy + 0.55], [hx - 2.0, hy + 0.7]]);
             if (midHair) { poly(g, [[hx - 0.2, hy - 2.3], [hx - 2.0, hy - 1.0], [hx - 2.6, hy + 0.6], [hx - 2.5, hy + ML + S.hair * 0.2], [hx - 1.5, hy + ML - 0.2], [hx - 1.5, hy - 0.4], [hx - 0.6, hy - 1.2]]); poly(g, [[hx + 0.2, hy - 2.3], [hx + 2.0, hy - 1.0], [hx + 2.6, hy + 0.6], [hx + 2.5, hy + ML + S.hair * 0.2], [hx + 1.5, hy + ML - 0.2], [hx + 1.5, hy - 0.4], [hx + 0.6, hy - 1.2]]); }
-            if (longHair) { g.fillRect(hx - 2.35, hy - 0.6, 0.75, 4.8 + S.hair * 0.3); g.fillRect(hx + 1.6, hy - 0.6, 0.75, 4.8 + S.hair * 0.3); } }, H2, { shade: HD });
+            if (longHair) { const e = hy + 4.3 + S.hair * 0.3; // 08/12/2026: mechones que caen con volumen y terminan en punta (antes, dos barras rectas)
+              for (const d of [-1, 1]) poly(g, [[hx + d * 1.5, hy - 1.2], [hx + d * 2.45, hy - 0.3], [hx + d * 2.7, hy + 1.6], [hx + d * 2.6, e - 0.5], [hx + d * 2.15, e + 0.45], [hx + d * 1.75, e - 0.2], [hx + d * 1.55, hy + 0.2]]); } }, H2, { shade: HD });
+          if (longHair && k >= 1.5) { const e = hy + 4.3 + S.hair * 0.3; // brillo del pelo largo: una hebra clara a la izquierda, una oscura entre los mechones y la raya al medio
+            pix(hx - 2.3, hy + 0.2, SH(hair, 1.5), P, Math.round((e - hy - 0.8) * k)); pix(hx + 2.05, hy + 0.6, SH(hair, 0.7), P, Math.round((e - hy - 1.4) * k));
+            if (st === 'largo') pix(hx - 0.05, hy - 2.25, SH(hair, 0.62), P, Math.round(1.1 * k)); 
+            if (L.mechas) { const mc = TINT(hair, L.mechas, 0.55); for (const [x, y, h] of [[-2.0, 0.6, 3.0], [1.85, 1.2, 2.6]]) pix(hx + x, hy + y, mc, P, Math.round(h * k)); } } // mechas claras (reflejos teñidos)
           if (st === 'peinadoAtras' && k >= 1.5) pix(hx - 1.2, hy - 1.9, SH(hair, 1.4), Math.round(2.4 * k), P);
           if (st === 'corto' && k >= 1.5) pix(hx - 1.5, hy - 1.7, SH(hair, 1.35), Math.round(1.2 * k), P);
           if (midHair) paint((g) => { ell(g, hx, hy - 0.9, 2.3, 1.75); poly(g, [[hx - 2.1, hy - 1.3], [hx + 1.9, hy - 1.6], [hx + 1.7, hy - 0.75], [hx + 0.3, hy - 1.0], [hx - 1.0, hy - 0.6], [hx - 2.0, hy - 0.55]]); }, H2, { shade: HD });
@@ -712,11 +720,11 @@
   };
   // protagonista genérico (por defecto) y el equipo de Kiut Studio, para elegir en el menú
   VR.AV2_TEAM = {
-    generico: ['Genérico', { gender: 'm', skin: 2, hair: 'degrade', hairColor: 0, top: 'remera', topColor: 1, topColor2: 6, print: true, bottom: 'jean', bottomColor: 1, shoes: 'zapatillas', shoesColor: 1 }],
-    generica: ['Genérica', { gender: 'f', skin: 2, hair: 'colitaLado', hairColor: 1, top: 'remera', topColor: 1, topColor2: 6, print: true, bottom: 'jean', bottomColor: 1, shoes: 'zapatillas', shoesColor: 1 }],
+    generico: ['Genérico', { gender: 'm', skin: 2, hair: 'degrade', hairColor: 0, top: 'camiseta', topColor: 0, topColor2: 1, /* 08/12/2026: albirroja como la chica */ bottom: 'jean', bottomColor: 1, shoes: 'zapatillas', shoesColor: 1 }],
+    generica: ['Genérica', { gender: 'f', skin: 1, build: 'esbelta', hair: 'largo', hairColor: 2, top: 'camiseta', topColor: 0, topColor2: 1, bottom: 'jean', bottomColor: 1, shoes: 'zapatillas', shoesColor: 1, makeup: 1, aros: true }], // 08/12/2026: pelo largo castaño y camiseta albirroja (antes: colita al costado y remera blanca)
     leandro: ['Leandro', { gender: 'm', skin: 1, hair: 'medio', hairColor: 0, beard: 'chivita', top: 'puffer', topColor: 3, topColor2: 13, bottom: 'jean', bottomColor: 2, shoes: 'zapatillas', shoesColor: 3 }],
-    sofia: ['Sofía', { gender: 'f', skin: 1, hair: 'onduladoFlequillo', hairColor: 0, top: 'sueter', topColor: 7, bottom: 'cargoShort', bottomColor: 14, shoes: 'zapatillas', shoesColor: 14 }],
-    deisy: ['Deisy', { gender: 'f', skin: 3, hair: 'largo', hairColor: 1, top: 'hoodieAbierto', topColor: 14, topColor2: 2, bottom: 'jean', bottomColor: 0, shoes: 'zapatillas', shoesColor: 3 }],
+    sofia: ['Sofía', { gender: 'f', skin: 0, hair: 'ondCortina', hairColor: 0, pielHD: '#e0b4a2', peloHD: '#161314', rubor: true, ojosForma: 'rasgados', inclina: -4, relleno: 0.55, caraAncho: 1.04, caraRedonda: true, labios: 'llenos', labioC: '#d3768e', cejas: 'rectas', cejaC: '#161314', pecas: true, ojos: '#1e1410', makeup: 1, /* 08/12/2026: cara y pelo según sus fotos */ top: 'campera', topColor: 7, topColor2: 1, bottom: 'cargoShort', bottomColor: 14, shoes: 'zapatillas', shoesColor: 14 }],
+    deisy: ['Deisy', { gender: 'f', skin: 2, build: 'curvy', hair: 'raya', hairColor: 1, mechas: '#7a5038', caraAncho: 1.12, caraRedonda: true, parpado: 'pesado', nariz: 'ancha', labios: 'llenos', labioC: '#c47884', cejas: 'arco', cejaBaja: true, delineado: false, cejaC: '#2a201c', pecas: true, lunares: [[-27, 1]], sonrisaLado: true, ojos: '#22140e', pielHD: '#c99478', peloHD: '#3a3032', top: 'campera', topColor: 13, topColor2: 3, /* 08/12/2026: cara y pelo según sus fotos */ bottom: 'jean', bottomColor: 0, shoes: 'zapatillas', shoesColor: 3 }],
     cinthia: ['Cinthia', { gender: 'f', skin: 0, hair: 'colitaLado', hairColor: 8, top: 'campera', topColor: 7, topColor2: 12, bottom: 'vestir', bottomColor: 3, shoes: 'zapatos' }],
     nora: ['Nora', { gender: 'f', skin: 0, hair: 'ondulado', hairColor: 7, top: 'remera', topColor: 12, bottom: 'jean', bottomColor: 2, shoes: 'zapatillas', shoesColor: 3 }],
   };

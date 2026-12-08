@@ -246,7 +246,7 @@ VR.drawRiderTop = (L0, geo = {}) => VR.OBL.parts(['legs', 'body', 'head'], geo, 
   if (PART && PART !== 'head') return;
   // cabeza: pelo, gorra, sombrero o casco
   const hat = L.hat, cap = hat === 'gorra' || hat === 'gorraAtras' || hat === 'gorro', hr = 1.75;
-  const longH = ['largo', 'ondulado', 'onduladoFlequillo', 'medio'].includes(L.hair) && hat !== 'casco';
+  const longH = ['largo', 'raya', 'cortina', 'ondCortina', 'ondulado', 'onduladoFlequillo', 'medio'].includes(L.hair) && hat !== 'casco';
   if (longH) T.rr(X(-1.7), Y(head), 3.4, L.hair === 'medio' ? 2.8 : 4.4, [1.2, 1.2, 1.6, 1.6], T.hg(X(-1.7), X(1.7), [SH(hairC, 1.2), hairC, SH(hairC, 0.75)]));
   if (L.hair === 'trenza' && hat !== 'casco') for (let i = 0; i < 5; i++) T.ell(X(0), Y(head + 1.8 + i * 0.75), 0.55, 0.45, i % 2 ? SH(hairC, 0.8) : hairC);
   if (L.hair === 'colita' && hat !== 'casco') { T.ell(X(0), Y(head + 1.9), 0.5, 0.4, '#d23c6a'); T.ell(X(0), Y(head + 2.9), 0.65, 1, hairC); }

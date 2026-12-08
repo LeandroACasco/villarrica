@@ -150,7 +150,7 @@ VR.Dialogo = {
   init() {
     if (this.el) return;
     const d = document.createElement('div'); d.id = 'dlgBox'; d.hidden = true;
-    d.innerHTML = '<div class="dlgIn"><canvas width="128" height="128"></canvas><div class="dlgTx"><b></b><p></p><div class="dlgOp"></div></div><i class="dlgMore">▼</i></div>';
+    d.innerHTML = '<div class="dlgIn"><canvas width="256" height="256"></canvas><div class="dlgTx"><b></b><p></p><div class="dlgOp"></div></div><i class="dlgMore">▼</i></div>';
     document.body.append(d); this.el = d; this.cv = d.querySelector('canvas'); this.nm = d.querySelector('b'); this.tx = d.querySelector('p'); this.op = d.querySelector('.dlgOp'); this.more = d.querySelector('.dlgMore');
     d.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; e.preventDefault(); this.next(); });
     addEventListener('keydown', (e) => {
@@ -183,7 +183,7 @@ VR.Dialogo = {
     this.el.classList.toggle('sis', L.quien === 'sis');
     if (VR.audio && VR.audio.blip) VR.audio.blip();
   },
-  cara(open) { if (!this.look) return; try { const g = this.cv.getContext('2d'); g.clearRect(0, 0, 128, 128); g.drawImage(VR.retrato(this.look, this.pid, this.exp, open, this.pcol), 0, 0); } catch (e) {} },
+  cara(open) { if (!this.look) return; try { const g = this.cv.getContext('2d'); const W = this.cv.width; g.clearRect(0, 0, W, W); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(VR.retrato(this.look, this.pid, this.exp, open, this.pcol), 0, 0, W, W); } catch (e) {} },
   typing() { return this.n < this.full.length; },
   tickText() {
     if (!this.abierto) return;
