@@ -117,7 +117,7 @@
     const ojos = L.ojos || '#2a1a12', lipC0 = L.labioC || mix(skin, '#c0506a', 0.4), lipC = L.gender === 'm' ? mix(skin, '#a85a5a', 0.25) : (L.juvenil != null ? L.juvenil : 5) >= 3 ? mix(lipC0, skin, 0.38) : lipC0, R = rng(11 + L.hairColor * 31 + L.skin * 7);
     // medidas de la cara (px del retrato)
     const jv = L.juvenil != null ? L.juvenil : 5, J = (n) => jv >= n; // 08/12/2026: cara joven por pasos (1 proporciones, 2 nariz, 3 boca, 4 ojos, 5 sombras y cejas)
-    const rd = L.caraRedonda ? 1 : 0, hv = L.parpado === 'pesado' ? 0.9 : 1, cx = 128, ca = L.caraAncho || 1, fw = 42 * ca, top0 = 40, brow = 86 + (L.cejaBaja ? 2 : 0) + (J(1) ? 5 : 0), ey = 99 + (J(1) ? 5 : 0), nose = 125 + (J(1) ? 1 : 0), my = 151 - (J(1) ? 3 : 0), chin = 184 - rd * 4 - (J(1) ? 6 : 0), ex = 23 * ca, ew = J(4) ? 13.5 : 12.5;
+    const rd = L.caraRedonda ? 1 : 0, hv = L.parpado === 'pesado' ? 0.9 : 1, cx = 128, ca = L.caraAncho || 1, fw = 42 * ca, top0 = 40, brow = 86 + (L.cejaBaja ? 2 : 0) + (J(1) ? 5 : 0), ey = 99 + (J(1) ? 5 : 0), nose = 125 + (J(1) ? 1 : 0), my = 151 - (J(1) ? 3 : 0), chin = 184 - rd * 4 - (J(1) ? 6 : 0), ex = 23 * ca, ew = (J(4) ? 13.5 : 12.5) * (L.gender === 'm' ? 0.9 : 1);
     const P = (pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) { const p = pts[i]; if (p.length === 6) g.bezierCurveTo(p[0], p[1], p[2], p[3], p[4], p[5]); else if (p.length === 4) g.quadraticCurveTo(p[0], p[1], p[2], p[3]); else g.lineTo(p[0], p[1]); } g.closePath(); };
     const ell = (x, y, rx, ry, col, r = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, r, 0, 7); g.fill(); };
     const soft = (b, fn) => { g.save(); g.filter = 'blur(' + b + 'px)'; fn(); g.restore(); };
@@ -149,7 +149,7 @@
     }
     // cuello
     const ng = g.createLinearGradient(cx - 22, 0, cx + 22, 0); ng.addColorStop(0, sh(skin, 0.8)); ng.addColorStop(0.45, skin); ng.addColorStop(1, sh(skin, 0.72)); g.fillStyle = ng;
-    P([[cx - 20, chin - 22], [cx - 22, 204], [cx, 210, cx + 22, 204], [cx + 20, chin - 22]]); g.fill();
+    P([[cx - 20 - (m ? 6 : 0), chin - 22], [cx - 22 - (m ? 6 : 0), 204], [cx, 210, cx + 22 + (m ? 6 : 0), 204], [cx + 20 + (m ? 6 : 0), chin - 22]]); g.fill();
     // cara: frente, sienes, pómulos, mandíbula suave y mentón redondo
     const face = () => P([[cx, top0 - 18], [cx + fw * 0.8, top0 - 18, cx + fw, top0 + 6, cx + fw, ey], [cx + fw * (1.03 + rd * 0.03), nose - 4, cx + fw * (0.96 + rd * 0.03), my - 10, cx + fw * 0.6, chin - 14], [cx + fw * (m ? 0.48 : 0.3), chin + 1, cx, chin], [cx - fw * (m ? 0.48 : 0.3), chin + 1, cx - fw * 0.6, chin - 14], [cx - fw * (0.96 + rd * 0.03), my - 10, cx - fw * (1.03 + rd * 0.03), nose - 4, cx - fw, ey], [cx - fw, top0 + 6, cx - fw * 0.8, top0 - 18, cx, top0 - 18]]);
     soft(4, () => { g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(cx, chin + 6, fw * 0.6, 10, 0, 0, 7); g.fill(); });   // sombra del mentón en el cuello
@@ -188,7 +188,7 @@
     } else {
     // ojos
     for (const s of [-1, 1]) {
-      const ras = L.ojosForma === 'rasgados', x = cx + s * ex, eh = (J(4) ? 10 : 9.2) * E.eo * hv * (ras ? 0.85 : 1), oc = ras ? 3.2 : 1; // oc: cuánto sube la esquina de afuera
+      const ras = L.ojosForma === 'rasgados', x = cx + s * ex, eh = (J(4) ? 10 : 9.2) * (m ? 0.8 : 1) * E.eo * hv * (ras ? 0.85 : 1), oc = ras ? 3.2 : 1; // oc: cuánto sube la esquina de afuera
       if (E.squint) { line('#1c1311', 2.8, () => { g.moveTo(x - s * ew, ey + 2); g.quadraticCurveTo(x - s * 1, ey - 6, x + s * (ew + 1), ey + 1 - oc); }); line('#1c1311', 1.3, () => { g.moveTo(x + s * (ew + 1), ey + 1 - oc); g.lineTo(x + s * (ew + 4), ey - 1.5 - oc); });
         soft(2.5, () => ell(x + s * 2, ey + 9, ew, 4, rgba(mix(skin, '#fff4ec', 0.4), 0.6))); continue; } // mejilla que sube y achina el ojo
       const eye = () => P([[x - s * ew, ey + 1], [x - s * 6, ey - eh * 1.25, x + s * 1, ey - eh * 1.2], [x + s * 8, ey - eh * 1.05, x + s * (ew + 1), ey - oc], [x + s * 4, ey + eh * 1.1, x - s * ew, ey + 1]]);
@@ -212,7 +212,7 @@
     }
     g._skip = true; // sin contorno en nariz y boca (estilo historieta)
     // nariz: pintada con luz y sombra, sin contorno duro
-    const nw = L.nariz === 'ancha' ? 14 : 10;
+    const nw = L.nariz === 'ancha' ? 14 : m ? 12 : 10;
     if (J(2)) { soft(2.5, () => { ell(cx + 3, ey + 14, 1.8, 9, rgba(sh(skin, 0.8), 0.4)); ell(cx, nose + 3, nw * 0.6, 3, rgba(sh(skin, 0.68), 0.5)); }); soft(1.5, () => ell(cx - 1, nose - 3, nw * 0.3, 3.5, rgba(mix(skin, '#fff6ee', 0.5), 0.6))); for (const s of [-1, 1]) ell(cx + s * nw * 0.35, nose + 2, 1.5, 0.9, rgba(sh(skin, 0.55), 0.55)); }
     else {
     soft(2.5, () => { g.fillStyle = rgba(sh(skin, 0.72), 0.55); g.beginPath(); g.ellipse(cx + 5, ey + 12, 2.5, 13, 0.05, 0, 7); g.fill(); ell(cx, nose + 3, nw * 0.85, 4, rgba(sh(skin, 0.6), 0.55)); for (const s of [-1, 1]) ell(cx + s * (nw - 3), nose - 1, 3.5, 5, rgba(sh(skin, 0.75), 0.5)); });
@@ -256,6 +256,7 @@
       return P([[cx + s * 0.5, top0 - 22], [cx + s * fw * 0.85, top0 - 26, cx + s * (fw + 9), top0 - 4, cx + s * (fw + 9), ey], [cx + s * (fw + 12), nose + 40, cx + s * (fw + 20), 200, cx + s * (fw + 10), bot], [cx + s * (fw - 12), bot - 4],
         [cx + s * (fw - 2), 210, cx + s * (fw - 4), chin - 10, cx + s * (fw + 1), my - 10], [cx + s * (fw + 3), nose + 20, cx + s * (fw + 1), nose + 6], ...(L.hair === 'largo' ? [[cx + s * (fw + 1), ey + 4, cx + s * fw * 0.95, ey - 6]] : []), ...inner, [cx + s * 1, top0 - 6]]);
     };
+    if (m) { g.save(); face(); g.clip(); soft(6, () => ell(cx, chin - 14, fw * 0.75, 20, rgba(sh(skin, 0.7), 0.22))); g.restore(); } // sombra de barba afeitada y mandíbula
     if (m && L.beard && L.beard !== 'no') { const bc = rgba(sh(hair, 0.95), 0.92); g.save(); face(); g.clip(); soft(0.8, () => {
       if (L.beard === 'barba') { g.fillStyle = bc; P([[cx - fw, nose - 4], [cx - fw * 0.9, chin - 6, cx, chin + 4], [cx + fw * 0.9, chin - 6, cx + fw, nose - 4], [cx + fw * 0.6, my + 2], [cx, my + 14, cx - fw * 0.6, my + 2]]); g.fill(); }
       if (L.beard === 'chivita' || L.beard === 'candado' || L.beard === 'barba') { g.fillStyle = bc; P([[cx - 11, my + 10], [cx - 12, chin + 6, cx, chin + 8], [cx + 12, chin + 6, cx + 11, my + 10], [cx, my + 14, cx - 11, my + 10]]); g.fill(); ell(cx, my + 10, 3, 3, bc); }

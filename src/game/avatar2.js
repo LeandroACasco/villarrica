@@ -101,8 +101,8 @@
   function skeleton(L, dir, anim0, ph) {
     const aimOn = /\+aim$/.test(anim0), anim = anim0.replace('+aim', '');
     const fem = L.gender === 'f';
-    const bd = { flaco: [0.9, 0.92], normal: [1, 1], fornido: [1.14, 1.06], panza: [1.06, 1.18], curvy: [0.97, 1.0], atletico: [1.08, 0.96], esbelta: [0.92, 0.9] }[L.build] || [1, 1];
-    const BM = { curvy: [0.86, 1.2], atletico: [0.92, 0.97], esbelta: [0.97, 1.0] }[L.build] || [1, 1];   // cintura y cadera (17/11/2026)
+    const rl = L.relleno || 0, bd0 = { flaco: [0.9, 0.92], normal: [1, 1], fornido: [1.14, 1.06], panza: [1.06, 1.18], curvy: [0.97, 1.0], atletico: [1.08, 0.96], esbelta: [0.92, 0.9] }[L.build] || [1, 1], bd = [bd0[0] * (1 + rl * 0.08), bd0[1] * (1 + rl * 0.1)];
+    const BM0 = { curvy: [0.86, 1.2], atletico: [0.92, 0.97], esbelta: [0.97, 1.0] }[L.build] || [1, 1], BM = [BM0[0] * (1 + rl * 0.06), BM0[1] * (1 + rl * 0.12)]; // relleno (08/12/2026): el mismo de la versión en alta   // cintura y cadera (17/11/2026)
     const GK = { normal: [1, 1, 1], relajado: [0.65, 0.88, 0.8], apurado: [1.25, 1.1, 1.1], garboso: [0.85, 1, 1.7] }[L.gait] || [1, 1, 1];   // modo de caminar: brazos, pasos, balanceo
     const alto = L.alto || 1;                                                                                   // altura: el largo de las piernas
     const sw = bd[0] * (fem ? 0.84 : 1), ww = bd[1] * (fem ? 0.84 : 1), hipW = (fem ? 1.18 : 1) * Math.sqrt(BM[1]);
@@ -281,8 +281,8 @@
     };
     const P = Math.max(1, Math.round(k / 3)); // tamaño de un "detalle" en píxeles reales
     // --- colores ---
-    const skin = CAT.skin[L.skin], skinD = TINT(SH(skin, 0.8), '#8a3a60', 0.14), hair = CAT.hairColor[L.hairColor];
-    const topC = CAT.cloth[L.topColor], top2 = CAT.cloth[L.topColor2];
+    const skin = L.pielHD || CAT.skin[L.skin], skinD = TINT(SH(skin, 0.8), '#8a3a60', 0.14), hair = L.peloHD || CAT.hairColor[L.hairColor]; // 08/12/2026: los colores de la versión en alta también en la calle
+    const topC = L.topHD || CAT.cloth[L.topColor], top2 = CAT.cloth[L.topColor2];
     const botC = (L.bottom === 'jean' ? CAT.denim : CAT.cloth)[L.bottomColor % (L.bottom === 'jean' ? CAT.denim.length : CAT.cloth.length)];
     const shoeC = CAT.cloth[L.shoesColor], hatC = CAT.cloth[L.hatColor], packC = CAT.cloth[L.packColor];
     const sw = S.sw, ww = S.ww, GP = T.grosorPiernas, GB = T.grosorBrazos;
