@@ -259,7 +259,7 @@
     if (m) { g.save(); face(); g.clip(); soft(6, () => ell(cx, chin - 14, fw * 0.75, 20, rgba(sh(skin, 0.7), 0.22))); g.restore(); } // sombra de barba afeitada y mandíbula
     if (m && L.beard && L.beard !== 'no') { const bc = rgba(sh(hair, 0.95), 0.92); g.save(); face(); g.clip(); soft(0.8, () => {
       if (L.beard === 'barba') { g.fillStyle = bc; P([[cx - fw, nose - 4], [cx - fw * 0.9, chin - 6, cx, chin + 4], [cx + fw * 0.9, chin - 6, cx + fw, nose - 4], [cx + fw * 0.6, my + 2], [cx, my + 14, cx - fw * 0.6, my + 2]]); g.fill(); }
-      if (L.beard === 'chivita' || L.beard === 'candado' || L.beard === 'barba') { g.fillStyle = bc; P([[cx - 11, my + 10], [cx - 12, chin + 6, cx, chin + 8], [cx + 12, chin + 6, cx + 11, my + 10], [cx, my + 14, cx - 11, my + 10]]); g.fill(); ell(cx, my + 10, 3, 3, bc); }
+      if (L.beard === 'chivita' || L.beard === 'candado' || L.beard === 'barba') { g.fillStyle = bc; P([[cx - 12, my + 9], [cx - 14, chin + 10, cx, chin + 22], [cx + 14, chin + 10, cx + 12, my + 9], [cx, my + 13, cx - 12, my + 9]]); g.fill(); ell(cx, my + 10, 3, 3, bc); }
       if (L.beard === 'bigote' || L.beard === 'candado') { g.fillStyle = bc; P([[cx - 17, my - 3], [cx - 8, my - 11, cx, my - 8], [cx + 8, my - 11, cx + 17, my - 3], [cx, my - 4, cx - 17, my - 3]]); g.fill(); } }); g.restore(); }
     if (corto || atado) { // casquete con la línea del pelo; raya al costado en el atado
       const cap = () => P([[cx - fw - 3, ey - 2], [cx - fw - 6, top0 - 30, cx, top0 - 31], [cx + fw + 6, top0 - 30, cx + fw + 3, ey - 2], [cx + fw - 2, top0 + 8, cx + fw * 0.55, top0 + (corto ? 2 : 4)], [cx + 6, top0 - 4, cx - fw * 0.5, top0 + (corto ? 4 : 2)], [cx - fw + 1, top0 + 10, cx - fw - 3, ey - 2]]);
@@ -279,6 +279,7 @@
     }
     if (L.hair === 'cortina') soft(0.5, () => { for (let i = 0; i < 14; i++) { const s = i % 2 ? 1 : -1, t = R(); g.globalAlpha = 0.55 + R() * 0.3; line(sh(hair, 0.9 + R() * 0.4), 1.2 + R(), () => { g.moveTo(cx + s * (1 + t * 4), top0 - 8); g.quadraticCurveTo(cx + s * (4 + t * 10), top0 + 22, cx + s * (5 + t * 16), brow + 3 + R() * 4); }); } g.globalAlpha = 1; }); // flequillo cortina: mechones finos que dejan ver la frente
     if (L.hair === 'raya' || L.hair === 'medio' || L.hair === 'cortina') soft(0.8, () => line(rgba(mix(skin, sh(hair, 0.8), 0.4), 0.9), 1.6, () => { g.moveTo(cx, top0 - 22); g.lineTo(cx + 0.5, top0 - 6); }));
+    if (L.anteojos || L.lentes) for (const s of [-1, 1]) { const x = cx + s * ex; if (L.lentes) { g.fillStyle = 'rgba(20,20,28,.85)'; g.beginPath(); g.ellipse(x, ey + 1, 16, 12, 0, 0, 7); g.fill(); } g.strokeStyle = '#1e1a1a'; g.lineWidth = 2.6; g.beginPath(); g.ellipse(x, ey + 1, 16, 12.5, 0, 0, 7); g.stroke(); if (s > 0) { g.beginPath(); g.moveTo(cx - ex + 16, ey); g.quadraticCurveTo(cx, ey - 5, cx + ex - 16, ey); g.stroke(); } g.beginPath(); g.moveTo(x + s * 16, ey - 2); g.lineTo(x + s * (fw + 2), ey - 4); g.stroke(); } // anteojos y lentes de sol en alta
     sombrero(false);
     if (L.aros) for (const s of [-1, 1]) ell(cx + s * (fw + 1), nose + 8, 2.4, 2.4, '#f2c94c');
     g.restore(); if (capa) return c;
